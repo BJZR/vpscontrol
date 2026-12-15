@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Control Panel</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css">
+</head>
+<body>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <span class="login-icon">&#9881;</span>
+                <h1>VPS Control</h1>
+                <p>Inicia sesión para continuar</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Usuario</label>
+                    <input type="text" class="form-input" id="loginUser" required autocomplete="username" autofocus>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-input" id="loginPass" required autocomplete="current-password">
+                </div>
+                <div id="loginError" class="login-error" style="display:none"></div>
+                <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+            </form>
+            <div class="login-footer">
+                <span class="login-hint">Usa tu usuario del sistema</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="appContainer" class="app-container" style="display:none">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">&#9881;</span>
+                    <span class="logo-text">VPS Control</span>
+                    <span id="userBadge" class="badge badge-user">user</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">&#9632;</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="monitoring">
+                    <span class="nav-icon">&#9673;</span>
+                    <span>Monitoreo</span>
+                </a>
+                <a href="#" class="nav-item" data-page="services">
+                    <span class="nav-icon">&#9881;</span>
+                    <span>Servicios</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span class="nav-icon">&#9786;</span>
+                    <span>Usuarios</span>
+                </a>
+                <a href="#" class="nav-item" data-page="files">
+                    <span class="nav-icon">&#128193;</span>
+                    <span>Archivos</span>
+                </a>
+                <a href="#" class="nav-item" data-page="logs">
+                    <span class="nav-icon">&#128196;</span>
+                    <span>Logs</span>
+                </a>
+                <a href="#" class="nav-item" data-page="firewall">
+                    <span class="nav-icon">&#128737;</span>
+                    <span>Firewall</span>
+                </a>
+                <a href="#" class="nav-item" data-page="backups">
+                    <span class="nav-icon">&#128190;</span>
+                    <span>Backups</span>
+                </a>
+                <a href="#" class="nav-item" data-page="terminal">
+                    <span class="nav-icon">&#9000;</span>
+                    <span>Terminal</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="server-info">
+                    <span class="status-dot online"></span>
+                    <span id="hostname">Conectando...</span>
+                </div>
+                <button class="btn-link logout-btn" id="logoutBtn">Cerrar sesión</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <div class="top-actions">
+                    <span class="uptime" id="uptime"></span>
+                </div>
+            </header>
+            <div class="content-area" id="contentArea">
+                <div class="loading">Cargando...</div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
